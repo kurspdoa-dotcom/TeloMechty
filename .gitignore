@@ -1,0 +1,19 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.pfx
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.zip
+*.suo
+.env
+.env.*
+*.pem
+*.key
+/0202.12.pdf
+/Sto2025.pdf
+/КП. Введение и заключение.docx
+/Курсовое проектирование 2026.pptx

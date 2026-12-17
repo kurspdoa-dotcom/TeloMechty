@@ -1,0 +1,39 @@
+<Window x:Class="FitnessClub.Client.EntryDialog"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Width="470" MinWidth="360" MinHeight="230" SizeToContent="Height" ResizeMode="CanResizeWithGrip"
+ WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="White">
+ <Window.Resources>
+  <Style x:Key="FieldCaption" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#3F5349"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="Margin" Value="0,9,0,4"/>
+  </Style>
+  <Style x:Key="DialogError" TargetType="TextBlock" BasedOn="{StaticResource ErrorText}">
+   <Setter Property="Margin" Value="0,4,0,0"/>
+   <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+  </Style>
+ </Window.Resources>
+ <DockPanel>
+  <Border DockPanel.Dock="Top" Background="#124638" Padding="22,17">
+   <DockPanel>
+    <Path DockPanel.Dock="Left" Width="25" Height="16" Margin="0,0,12,0" VerticalAlignment="Center"
+          Fill="#D5EC9C" Stretch="Fill" Data="M0,23 L15,0 H24 L9,23 Z M15,23 L30,0 H39 L24,23 Z"/>
+    <TextBlock x:Name="TitleLabel" FontWeight="SemiBold" FontSize="21" TextWrapping="Wrap" Foreground="White"/>
+   </DockPanel>
+  </Border>
+  <Border DockPanel.Dock="Bottom" BorderBrush="#DAE2DB" BorderThickness="0,1,0,0" Padding="22,13" Background="#F4F7F4">
+   <StackPanel>
+    <TextBlock x:Name="GeneralError" Style="{StaticResource DialogError}"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button Content="Отмена" IsCancel="True" Margin="0,0,8,0" MinHeight="36"/>
+     <Button x:Name="Submit" Style="{StaticResource Primary}" IsDefault="True" Click="Submit_Click" Margin="0" MinHeight="36"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel x:Name="Fields" Margin="22,6,22,20"/>
+  </ScrollViewer>
+ </DockPanel>
+</Window>
